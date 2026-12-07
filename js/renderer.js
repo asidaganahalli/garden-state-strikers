@@ -192,7 +192,7 @@ export function renderClubView(clubData, container, activePerfTab = 'both') {
           <button
             type="button"
             class="btn-action btn-action--secondary js-copy-address"
-            data-address="${escapeHtml(ground.name)} — ${escapeHtml(ground.address)}"
+            data-address="${escapeHtml(ground.name)}, ${escapeHtml(ground.address)}"
             aria-label="Copy address for ${escapeHtml(ground.name)}"
           >
             ${ICONS.copy}
@@ -306,6 +306,12 @@ export function renderHistoryView(clubData, container, activeTabId = 'club', act
           <span class="badge-pill badge-pill--orange">${escapeHtml(chap.tag)}</span>
         </div>
         <h2 class="history-chapter-title">${escapeHtml(chap.title)}</h2>
+        ${chap.image ? `
+          <figure class="history-chapter-media">
+            <img src="${escapeHtml(chap.image)}" alt="${escapeHtml(chap.imageCaption || chap.title)}" loading="lazy" decoding="async" />
+            ${chap.imageCaption ? `<figcaption>${escapeHtml(chap.imageCaption)}</figcaption>` : ''}
+          </figure>
+        ` : ''}
         <div class="history-chapter-prose">
           ${paragraphs}
         </div>
@@ -439,7 +445,7 @@ export function renderHistoryView(clubData, container, activeTabId = 'club', act
     <div class="section-header" id="history-timeline-anchor">
       <div>
         <h2 class="section-title">Club &amp; Season Timelines</h2>
-        <p class="section-subtitle">Switch tabs for Club Milestones, Summer T20, and Fall T20 — or filter by year for every match</p>
+        <p class="section-subtitle">Switch tabs for Club Milestones, Summer T20, and Fall T20, or filter by year for every match</p>
       </div>
     </div>
 
